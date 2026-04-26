@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+<head>
+    <title>Thêm Món Ăn Mới</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+
+    <div th:if="${error}" class="alert-error" th:text="${error}">
+        Nội dung lỗi sẽ hiển thị ở đây
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Thêm Món Ăn Mới</h2>
+        </div>
+
+        <div class="card-body">
+            <form th:action="@{/merchant/food/save}" method="POST" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="name">Tên món ăn</label>
+                    <input type="text" id="name" name="name" placeholder="VD: Phở Bò Bát Đá" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Danh mục</label>
+                    <select id="category" name="category" required>
+                        <option value="" disabled selected>-- Chọn danh mục món ăn --</option>
+                        <option value="Khai vị">Khai vị</option>
+                        <option value="Món chính">Món chính</option>
+                        <option value="Đồ uống">Đồ uống</option>
+                        <option value="Tráng miệng">Tráng miệng</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Giá tiền (VND)</label>
+                    <input type="number" id="price" name="price" placeholder="VD: 55000" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Hình ảnh minh họa (.jpg, .png)</label>
+                    <input type="file" id="image" name="image" accept="image/png, image/jpeg" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Lưu Món Ăn</button>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

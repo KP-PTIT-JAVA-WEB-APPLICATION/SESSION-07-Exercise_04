@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+<head>
+    <title>Thêm món thành công</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+
+    <div class="alert-success">
+        <strong>Thành công!</strong> Đã thêm món ăn mới vào hệ thống.
+    </div>
+
+    <div class="ticket">
+        <p class="ticket-label">Tên Món Ăn</p>
+        <h2 class="ticket-code" th:text="${food.name}">Tên món</h2>
+
+        <div class="ticket-divider"></div>
+
+        <div class="ticket-details">
+            <div>
+                <span>Danh mục</span>
+                <strong th:text="${food.category}">Danh mục</strong>
+            </div>
+            <div style="text-align: right;">
+                <span>Giá bán</span>
+                <strong style="color: var(--success);" th:text="${#numbers.formatDecimal(food.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">0 đ</strong>
+            </div>
+        </div>
+
+        <div class="ticket-divider"></div>
+
+        <div style="margin-top: 15px;">
+            <span style="display: block; color: var(--text-muted); font-size: 13px; margin-bottom: 5px;">Thư mục lưu ảnh:</span>
+            <div style="background-color: #f1f2f6; padding: 10px; border-radius: 6px; font-family: monospace; font-size: 12px; color: #555; word-break: break-all;" th:text="${food.imagePath}">
+                C:/RikkeiFood_Temp/image.jpg
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center;">
+        <a th:href="@{/merchant/food/add}" class="btn-back">&larr; Thêm món khác</a>
+    </div>
+
+</div>
+
+</body>
+</html>
